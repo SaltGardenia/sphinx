@@ -485,6 +485,31 @@ def test_autodoc_typehints_description_no_undoc_doc_rtype(app: SphinxTestApp) ->
 
 
 @pytest.mark.sphinx('text', testroot='ext-autodoc', copy_test_root=True)
+def test_autodoc_typehints_description_star_args(app: SphinxTestApp) -> None:
+    app.config.autodoc_typehints = 'description'
+
+    with overwrite_file(
+        app.srcdir / 'index.rst',
+        '.. autofunction:: target.typehints_star_args.g\n',
+    ):
+        app.build()
+    context = (app.outdir / 'index.txt').read_text(encoding='utf8')
+    assert context == (
+        'target.typehints_star_args.g(*args, a)\n'
+        '\n'
+        '   Star args.\n'
+        '\n'
+        '   Parameters:\n'
+        '      * ***args** (*str*) -- Star values.\n'
+        '\n'
+        '      * **a** (*int*) -- A value.\n'
+        '\n'
+        '   Return type:\n'
+        '      None\n'
+    )
+
+
+@pytest.mark.sphinx('text', testroot='ext-autodoc', copy_test_root=True)
 def test_autodoc_typehints_description_with_documented_init(app: SphinxTestApp) -> None:
     app.config.autodoc_typehints = 'description'
 

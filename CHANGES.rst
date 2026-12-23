@@ -16,6 +16,9 @@ Features added
 Bugs fixed
 ----------
 
+* #14794: autodoc: Preserve the type of a ``*args`` parameter documented with a
+  leading star when ``autodoc_typehints = 'description'``.
+  Patch by SaltGardenia.
 * #14797: Add missing hyphen to CVE and CWE role formats.
   Patch by Hugo van Kemenade
 * #14822: LaTeX: duplicate destination warnings for wrapped long
