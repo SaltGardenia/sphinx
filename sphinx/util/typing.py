@@ -351,6 +351,8 @@ def restify(cls: Any, mode: _RestifyMode = 'fully-qualified-except-typing') -> s
             ):  # fmt: skip
                 args = ', '.join(restify(a, mode) for a in __args__[:-1])
                 returns = restify(__args__[-1], mode)
+                if args == '...':
+                    return rf'{text}\ [..., {returns}]'
                 return rf'{text}\ [[{args}], {returns}]'
 
             if cls_module_is_typing and cls.__origin__.__name__ == 'Literal':
@@ -559,6 +561,8 @@ def stringify_annotation(
             returns = stringify_annotation(
                 annotation_args[-1], mode=mode, short_literals=short_literals
             )
+            if args == '...':
+                return f'{module_prefix}Callable[..., {returns}]'
             return f'{module_prefix}Callable[[{args}], {returns}]'
         elif qualname == 'Literal':
             if short_literals:

@@ -16,6 +16,8 @@ Features added
 Bugs fixed
 ----------
 
+* #14856: Fix rendering of ``Callable[..., T]`` as ``Callable[[...], T]``.
+  Patch by SaltGardenia.
 * #14797: Add missing hyphen to CVE and CWE role formats.
   Patch by Hugo van Kemenade
 * #14822: LaTeX: duplicate destination warnings for wrapped long
